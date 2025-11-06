@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Стань тестировщиком ПО за 30 дней — Бесплатный чек-лист</title>
+  <!-- Подключение шрифтов как у Skillbox -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  
+  <!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-container">
+    <div class="hero-text">
+	  <span class="hero-badge">🔥Скидка 40% только до 10 ноября</span>
+      <h1>Готовый чек-лист: стань <span class="highlight">Junior QA</span> за 30 дней — даже <span class="highlight-no-experience">без опыта.</span></h1> </h1>
+      <p class="hero-lead">
+        Получи чек-лист в формате PDF с пошаговым планом, шаблонами резюме и списком безопасных стажировок.
+      </p>
+	  <p class="hero-lead">
+        За 30 дней ты пройдёшь путь от «Что такое тестирование?» до реального резюме, GitHub-портфолио и ответов на 50+ вопросов с собеседований.
+      </p>
+      <div class="hero-stats">
+        <div>4200+ скачиваний<br></div>
+		<div>7 из 10 находят стажировку за 2 месяца</div>
+		<div>Бонус внутри — шаблон для составления первого резюме 🔥</div>
+      </div>
+      <a href="#payment-section" class="btn btn-primary" id="download-btn">Получить чек-лист →</a>
+      <p class="hero-guarantee">🔒 Оплата один раз. Без подписки. Без скрытых платежей.</p>
+    </div>
+  <div class="hero-image">
+  <svg viewBox="0 0 640 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Общий фон -->
+    <rect width="640" height="500" fill="#f0f5ff" rx="24" />
+
+    <!-- Ноутбук -->
+    <rect x="100" y="180" width="440" height="240" rx="20" fill="#ffffff" />
+    <rect x="120" y="200" width="400" height="180" rx="12" fill="#f8fafc" />
+    <circle cx="320" cy="400" r="12" fill="#e2e7ff" />
+
+    <!-- Экран: 3 карточки задач (Jira-style) -->
+    <!-- Баг (оранжевый) -->
+    <rect x="140" y="220" width="120" height="60" rx="10" fill="#fff5ed" stroke="#ff9e6d" stroke-width="2"/>
+    <circle cx="160" cy="250" r="8" fill="#ff7b2c" />
+    <!-- Тест-кейс (синий) -->
+    <rect x="280" y="220" width="120" height="60" rx="10" fill="#f0f4ff" stroke="#4361ee" stroke-width="2"/>
+    <circle cx="300" cy="250" r="8" fill="#4361ee" />
+    <!-- Успешный тест (зелёный) -->
+    <rect x="210" y="300" width="120" height="60" rx="10" fill="#f0fdf4" stroke="#34d399" stroke-width="2"/>
+    <path d="M230 330 L245 345 L270 320" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Postman (справа) -->
+    <rect x="480" y="140" width="110" height="140" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="535" cy="180" r="20" fill="#ffedd5" />
+    <path d="M525 180 L545 180 M535 170 L535 190" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+    <rect x="500" y="210" width="70" height="12" rx="6" fill="#f1f5f9"/>
+    <rect x="500" y="230" width="50" height="12" rx="6" fill="#f1f5f9"/>
+    <rect x="515" y="255" width="40" height="16" rx="4" fill="#10b981"/>
+
+    <!-- Чек-лист (слева) -->
+    <rect x="50" y="320" width="90" height="130" rx="12" fill="#ffffff" stroke="#3a0ca3" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- Галочки -->
+    <g transform="translate(65, 340)">
+      <circle r="6" fill="none" stroke="#4361ee" stroke-width="2"/>
+      <path d="M-3 1 L0 4 L4 -2" stroke="#4361ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(65, 370)">
+      <circle r="6" fill="none" stroke="#4361ee" stroke-width="2"/>
+      <path d="M-3 1 L0 4 L4 -2" stroke="#4361ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(65, 400)">
+      <circle r="6" fill="none" stroke="#4361ee" stroke-width="2"/>
+      <path d="M-3 1 L0 4 L4 -2" stroke="#4361ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Фигурка человека (очень стилизованная) -->
+    <circle cx="320" cy="100" r="26" fill="#ffecb3" />
+    <rect x="294" y="126" width="52" height="38" rx="10" fill="#ffecb3" />
+  </svg>
+</div>
+  </div>
+</section>
+
+  <!-- Accordion Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title fade-in">Что внутри чек-листа?</h2>
+
+      <div class="accordion">
+        <!-- План на 30 дней -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">🗓 План на 30 дней — что учить каждый день</div>
+          <div class="accordion-content">
+            <p>Детальный пошаговый план: от основ тестирования до автоматизации и подготовки к собеседованию. Каждый день — конкретная задача.</p>
+            <ul>
+              <li><strong>Неделя 1:</strong> Основы тестирования, термины, тест-кейсы, баг-репорты</li>
+              <li><strong>Неделя 2:</strong> Инструменты (Jira, TestRail, Postman), SQL, DevTools</li>
+              <li><strong>Неделя 3:</strong> Основы Python, Selenium, Git, GitHub</li>
+              <li><strong>Неделя 4:</strong> Резюме, собеседование, поиск работы, ловушки для новичков</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ресурсы -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">📚 Бесплатные ресурсы и курсы</div>
+          <div class="accordion-content">
+            <p>Подборка проверенных бесплатных материалов для самостоятельного обучения:</p>
+            <ul>
+              <li>Guru99, Software Testing Help, Ministry of Testing</li>
+              <li>Test Automation University — курсы по автоматизации</li>
+              <li>Практика на DemoQA и The Internet (Heroku)</li>
+              <li>YouTube: QA Guru, Software Testing Mentor</li>
+              <li>SQL Fiddle, Postman Learning Center, W3Schools</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Шаблоны -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">📄 Шаблоны резюме и сопроводительных писем</div>
+          <div class="accordion-content">
+            <p>Готовые шаблоны, адаптированные под junior QA:</p>
+            <ul>
+              <li>Резюме без опыта — с акцентом на проекты и навыки</li>
+              <li>Сопроводительное письмо — шаблон + советы по персонализации</li>
+              <li>Советы по оформлению GitHub-портфолио</li>
+              <li>Как назвать файл резюме и что в него включить</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Собеседование -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">💬 Подготовка к собеседованию: 50+ вопросов с ответами</div>
+          <div class="accordion-content">
+            <p>Три категории вопросов с примерами ответов:</p>
+            <ul>
+              <li><strong>Базовые:</strong> Что такое баг? Виды тестирования? STLC?</li>
+              <li><strong>Технические:</strong> SQL, DevTools, API, Selenium, Git</li>
+              <li><strong>Поведенческие:</strong> STAR-метод, конфликты, ошибки, мотивация</li>
+              <li>Советы по прохождению тестовых заданий и пробных собеседований</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Поиск работы -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">🔍 Где искать первую работу и как не попасть на стажировки-ловушки</div>
+          <div class="accordion-content">
+            <p>Практическое руководство по поиску первой работы:</p>
+            <ul>
+              <li>Где искать: hh.ru, LinkedIn, Telegram-каналы, сайты компаний</li>
+              <li>Красные флаги: “оплата за обучение”, “гарантия трудоустройства”, бессрочные стажировки</li>
+              <li>Зеленые флаги: оплата, ментор, договор, понятный план</li>
+              <li>Как писать рекрутерам и вести переговоры</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- CTA Section 
+<section class="cta" id="payment-section">
+  <div class="container">
+    <h2 class="fade-in">Получи полный чек-лист в PDF + бонусы</h2>
+    <p class="fade-in">Готовая структура, шаблоны резюме, 50+ вопросов с ответами, список безопасных стажировок — всё в одном PDF.</p>
+    <p class="fade-in" style="color: var(--secondary); font-weight: 600; margin: 15px 0;">Цена: 2399 ₽ (разовая оплата)</p>
+
+    <div class="form-group fade-in" style="flex-direction: column; align-items: center; gap: 15px;">
+      <input type="email" placeholder="Введите ваш email — сюда придёт PDF" id="email-input" required style="max-width: 400px; width: 100%;" />
+      <button id="payment-btn" class="btn" style="background: var(--secondary); color: white; padding: 15px 40px;">Оплатить 2399 ₽ и получить чек-лист</button>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 0.9rem; color: var(--gray);">
+      После оплаты PDF автоматически придёт на вашу почту. Без спама — только чек-лист и бонусы.
+    </p>
+  </div>
+</section> -->
+
+<!-- CTA Section — Обновлённая -->
+<section class="cta" id="payment-section">
+  <div class="container">
+    <h2 class="cta-title">Получи полный чек-лист в PDF + бонусы</h2>
+    <p class="cta-subtitle">
+      Готовая структура для погружения в тестирование, шаблоны резюме, 50+ вопросов для подготовки к собеседованиям, список безопасных стажировок — всё в одном файле.
+    </p>
+
+    <!-- Цена и кнопка -->
+    <div class="cta-price">
+      <span class="price-old">2999 ₽</span>
+      <span class="price-current">2399 ₽</span>
+      <span class="price-note">разовая оплата</span>
+    </div>
+
+    <div class="cta-form">
+      <input type="email" placeholder="Ваш email — сюда придёт PDF" id="email-input" required />
+      <button id="payment-btn" class="btn btn-primary">Забрать PDF + бонусы →</button>
+    </div>
+
+    <p class="cta-guarantee">
+      🔒 PDF пришлём мгновенно после оплаты. Без спама. Без подписки.
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>© 2025 Чек-лист “Стань тестировщиком за 30 дней”. Все права защищены.</p>
+    <p style="font-size: 0.9rem; margin-top: 10px;">Оплата через <strong>ЮKassa</strong> — безопасно и надёжно.</p>
+  </div>
+</footer>
+
+<!-- Кастомный алерт -->
+<div id="custom-alert" class="custom-alert hidden">
+  <div class="custom-alert-content">
+    <p id="alert-message"></p>
+    <button id="alert-close" class="custom-alert-btn">OK</button>
+  </div>
+</div>
+
+
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Стань тестировщиком ПО за 30 дней — Бесплатный чек-лист</title>
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #4cc9f0;
+      --gray: #6c757d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #fafafa;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: white;
+      color: var(--primary);
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Accordion Section */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+      color: var(--secondary);
+    }
+
+    .accordion {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .accordion-item {
+      margin-bottom: 15px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .accordion-header {
+      padding: 20px 25px;
+      background: var(--light);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-header::after {
+      content: '+';
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-item.active .accordion-header::after {
+      content: '−';
+    }
+
+    .accordion-content {
+      padding: 0 25px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      background: white;
+    }
+
+    .accordion-item.active .accordion-content {
+      padding: 20px 25px;
+      max-height: 1000px;
+    }
+
+    .accordion-content p, .accordion-content ul {
+      margin-bottom: 20px;
+    }
+
+    .accordion-content ul {
+      padding-left: 20px;
+    }
+
+    .accordion-content li {
+      margin-bottom: 8px;
+    }
+
+    /* CTA Section */
+    .cta {
+      background: var(--light);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--secondary);
+    }
+
+    .cta p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-size: 1.1rem;
+    }
+
+    .form-group {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-group input {
+      flex: 1;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      font-size: 1rem;
+    }
+
+    .form-group button {
+      padding: 15px 25px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .form-group {
+        flex-direction: column;
+      }
+    }
+/* Кастомный алерт */
+.custom-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.custom-alert.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.custom-alert-content {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transform: translateY(-20px);
+  transition: transform 0.3s;
+}
+
+.custom-alert.show .custom-alert-content {
+  transform: translateY(0);
+}
+
+.custom-alert p {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: var(--dark);
+  line-height: 1.5;
+}
+
+.custom-alert-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.custom-alert-btn:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+/* Класс для скрытия */
+.hidden {
+  display: none;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Стань тестировщиком ПО за 30 дней</h1>
+      <p>Полный чек-лист: от основ до собеседования. Без воды, с практикой и шаблонами.</p>
+      <a href="#download" class="btn" id="download-btn">Скачать чек-лист (PDF)</a>
+    </div>
+  </section>
+
+  <!-- Accordion Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title fade-in">Что внутри чек-листа?</h2>
+
+      <div class="accordion">
+        <!-- План на 30 дней -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">🗓 План на 30 дней — что учить каждый день</div>
+          <div class="accordion-content">
+            <p>Детальный пошаговый план: от основ тестирования до автоматизации и подготовки к собеседованию. Каждый день — конкретная задача.</p>
+            <ul>
+              <li><strong>Неделя 1:</strong> Основы тестирования, термины, тест-кейсы, баг-репорты</li>
+              <li><strong>Неделя 2:</strong> Инструменты (Jira, TestRail, Postman), SQL, DevTools</li>
+              <li><strong>Неделя 3:</strong> Основы Python, Selenium, Git, GitHub</li>
+              <li><strong>Неделя 4:</strong> Резюме, собеседование, поиск работы, ловушки для новичков</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ресурсы -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">📚 Бесплатные ресурсы и курсы</div>
+          <div class="accordion-content">
+            <p>Подборка проверенных бесплатных материалов для самостоятельного обучения:</p>
+            <ul>
+              <li>Guru99, Software Testing Help, Ministry of Testing</li>
+              <li>Test Automation University — курсы по автоматизации</li>
+              <li>Практика на DemoQA и The Internet (Heroku)</li>
+              <li>YouTube: QA Guru, Software Testing Mentor</li>
+              <li>SQL Fiddle, Postman Learning Center, W3Schools</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Шаблоны -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">📄 Шаблоны резюме и сопроводительных писем</div>
+          <div class="accordion-content">
+            <p>Готовые шаблоны, адаптированные под junior QA:</p>
+            <ul>
+              <li>Резюме без опыта — с акцентом на проекты и навыки</li>
+              <li>Сопроводительное письмо — шаблон + советы по персонализации</li>
+              <li>Советы по оформлению GitHub-портфолио</li>
+              <li>Как назвать файл резюме и что в него включить</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Собеседование -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">💬 Подготовка к собеседованию: 50+ вопросов с ответами</div>
+          <div class="accordion-content">
+            <p>Три категории вопросов с примерами ответов:</p>
+            <ul>
+              <li><strong>Базовые:</strong> Что такое баг? Виды тестирования? STLC?</li>
+              <li><strong>Технические:</strong> SQL, DevTools, API, Selenium, Git</li>
+              <li><strong>Поведенческие:</strong> STAR-метод, конфликты, ошибки, мотивация</li>
+              <li>Советы по прохождению тестовых заданий и пробных собеседований</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Поиск работы -->
+        <div class="accordion-item fade-in">
+          <div class="accordion-header">🔍 Где искать первую работу и как не попасть на стажировки-ловушки</div>
+          <div class="accordion-content">
+            <p>Практическое руководство по поиску первой работы:</p>
+            <ul>
+              <li>Где искать: hh.ru, LinkedIn, Telegram-каналы, сайты компаний</li>
+              <li>Красные флаги: “оплата за обучение”, “гарантия трудоустройства”, бессрочные стажировки</li>
+              <li>Зеленые флаги: оплата, ментор, договор, понятный план</li>
+              <li>Как писать рекрутерам и вести переговоры</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- CTA Section — Платная версия с ЮKassa -->
+<section class="cta" id="payment-section">
+  <div class="container">
+    <h2 class="fade-in">Получите полный чек-лист в PDF + бонусы</h2>
+    <p class="fade-in">Готовая структура, шаблоны резюме, 50+ вопросов с ответами, список безопасных стажировок — всё в одном PDF.</p>
+    <p class="fade-in" style="color: var(--secondary); font-weight: 600; margin: 15px 0;">Цена: 2399 ₽ (разовая оплата)</p>
+
+    <div class="form-group fade-in" style="flex-direction: column; align-items: center; gap: 15px;">
+      <input type="email" placeholder="Введите ваш email — сюда придёт PDF" id="email-input" required style="max-width: 400px; width: 100%;" />
+      <button id="payment-btn" class="btn" style="background: var(--secondary); color: white; padding: 15px 40px;">Оплатить 2399 ₽ и получить чек-лист</button>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 0.9rem; color: var(--gray);">
+      После оплаты PDF автоматически придёт на вашу почту. Без спама — только чек-лист и бонусы.
+    </p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>© 2025 Чек-лист “Стань тестировщиком за 30 дней”. Все права защищены.</p>
+    <p style="font-size: 0.9rem; margin-top: 10px;">Оплата через <strong>ЮKassa</strong> — безопасно и надёжно.</p>
+  </div>
+</footer>
+
+<script>
+// Кастомный алерт
+function showAlert(message) {
+  const alertEl = document.getElementById('custom-alert');
+  const messageEl = document.getElementById('alert-message');
+  
+  messageEl.textContent = message;
+  alertEl.classList.remove('hidden');
+  alertEl.classList.add('show');
+  
+  return new Promise((resolve) => {
+    document.getElementById('alert-close').onclick = () => {
+      alertEl.classList.remove('show');
+      setTimeout(() => alertEl.classList.add('hidden'), 300);
+      resolve();
+    };
+    
+    alertEl.onclick = (e) => {
+      if (e.target === alertEl) {
+        alertEl.classList.remove('show');
+        setTimeout(() => alertEl.classList.add('hidden'), 300);
+        resolve();
+      }
+    };
+  });
+}
+
+  // =============================
+  // Аккордеон: раскрытие/скрытие блоков
+  // =============================
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.closest('.accordion-item');
+        item.classList.toggle('active');
+      });
+    });
+  });
+
+  // Определяем, какой эндпоинт использовать
+  const IS_TEST_MODE = true; // ← поменяй на false, когда включишь боевой режим
+
+  document.getElementById('payment-btn')?.addEventListener('click', async function() {
+    const email = document.getElementById('email-input')?.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!email) {
+      await showAlert('Пожалуйста, введите ваш email!');
+      return;
+    }
+    if (!emailRegex.test(email)) {
+      await showAlert('Введите корректный email');
+      return;
+    }
+
+    this.disabled = true;
+    this.textContent = IS_TEST_MODE ? 'Отправляем...' : 'Создаём платёж...';
+
+    try {
+      if (IS_TEST_MODE) {
+        // ТЕСТОВЫЙ РЕЖИМ: сразу отправляем
+        const response = await fetch('/api/submit-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        const result = await response.json();
+        if (response.ok) {
+          await showAlert('Чек-лист отправлен на ваш email!\n Проверьте папку "Входящие" и "Спам".');
+          document.getElementById('email-input').value = '';
+        } else {
+          await showAlert('Ошибка: ' + (result.error || 'Неизвестно'));
+        }
+      } else {
+        // БОЕВОЙ РЕЖИМ: создаём платёж
+        const response = await fetch('/api/create-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        const paymentData = await response.json();
+        if (!response.ok) throw new Error(paymentData.error || 'Ошибка сервера');
+
+        // Инициализация виджета YooKassa
+        const checkout = new window.YooKassaCheckoutWidget({
+          confirmation_token: paymentData.confirmationToken,
+          return_url: window.location.origin + '/success.html',
+          error_callback: (error) => {
+            await showAlert('Ошибка оплаты. Попробуйте позже.');
+            console.error('YooKassa error:', error);
+          },
+          success_callback: () => {
+            // Успех обрабатывается на бэкенде через вебхук
+          }
+        });
+        checkout.render('payment-section');
+      }
+    } catch (error) {
+      console.error('Ошибка:', error);
+      await showAlert('Произошла ошибка. Попробуйте позже.');
+    } finally {
+      this.disabled = false;
+      this.textContent = IS_TEST_MODE 
+        ? 'Получить чек-лист бесплатно' 
+        : 'Оплатить 2399 ₽ и получить чек-лист';
+    }
+  });
+
+  // Скролл к форме
+  document.getElementById('download-btn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('.cta').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Анимации
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('appear');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+<!-- Кастомный алерт -->
+<div id="custom-alert" class="custom-alert hidden">
+  <div class="custom-alert-content">
+    <p id="alert-message"></p>
+    <button id="alert-close" class="custom-alert-btn">OK</button>
+  </div>
+</div>
+
+</body>
+</html>

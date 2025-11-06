@@ -1,0 +1,693 @@
+/*
+:root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #4cc9f0;
+      --gray: #6c757d;
+    }
+*/
+	
+	:root {
+	  --primary: #4361ee;
+	  --secondary: #3a0ca3;
+	  --accent: #ff6b35;
+	  --light-bg: #f8fafc;
+	  --text-dark: #0f172a;
+	  --text-light: #475569;
+	  --success: #2ec4b6;
+	  --gray: #94a3b8;
+	}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+		body {
+	  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+	  background-color: var(--light-bg);
+	  color: var(--text-dark);
+	  line-height: 1.6;
+	  font-weight: 400;
+	}
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+		
+		/* Заголовки — жирнее и с Manrope для большего impact */
+	h1, h2, h3 {
+	  font-family: 'Manrope', 'Inter', sans-serif;
+	  font-weight: 800;
+	  line-height: 1.2;
+	}
+
+	h1 {
+	  font-size: 2.9rem;
+	}
+
+	h2 {
+	  font-size: 2.2rem;
+	}
+
+/* Кнопки и акценты — средний вес */
+.btn, .btn-primary, .hero-badge, .highlight {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+    
+	
+	/* =============================
+   HERO SECTION — Продающая шапка
+   ============================= */
+
+
+	.hero {
+	  background: linear-gradient(135deg, #f8fafc 0%, #f1f5ff 100%);
+	  padding: 90px 20px 70px;
+	  position: relative;
+	  overflow: hidden;
+	}
+
+	.hero-container {
+	  display: flex;
+	  align-items: center;
+	  justify-content: space-between;
+	  gap: 60px;
+	  max-width: 1280px;
+	  margin: 0 auto;
+	  position: relative;
+	  z-index: 2;
+	}
+
+	.hero-text {
+	  flex: 1;
+	  max-width: 620px;
+	  text-align: left;
+	}
+
+	.hero-image {
+	  flex: 1;
+	  display: flex;
+	  justify-content: center;
+	  align-items: center;
+	  max-width: 580px;
+	  pointer-events: none;
+	}
+
+	.hero-image svg {
+	  max-width: 100%;
+	  height: auto;
+	  filter: drop-shadow(0 12px 24px rgba(67, 97, 238, 0.12));
+	}
+	
+
+	/* Бейдж срочности */
+	.hero-badge {
+	  display: inline-block;
+	  background: linear-gradient(90deg, #ff6b35, #ff8c00);
+	  color: white;
+	  padding: 6px 18px;
+	  border-radius: 30px;
+	  font-weight: 700;
+	  font-size: 1rem;
+	  margin-bottom: 24px;
+	  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+	  font-family: 'Inter', sans-serif;
+	  letter-spacing: -0.01em;
+	}
+
+	/* Заголовок */
+	.hero h1 {
+	  font-family: 'Manrope', 'Inter', sans-serif;
+	  font-size: 3.2rem;
+	  font-weight: 800;
+	  line-height: 1.15;
+	  letter-spacing: -0.02em;
+	  color: var(--text-dark);
+	  margin-bottom: 20px;
+	}
+
+	.highlight {
+	  background: linear-gradient(110deg, var(--primary), var(--secondary));
+	  -webkit-background-clip: text;
+	  background-clip: text;
+	  color: transparent;
+	}
+
+	/* Подзаголовок / лид */
+	.hero-lead {
+	  font-family: 'Inter', sans-serif;
+	  font-size: 1.35rem;
+	  font-weight: 500;
+	  line-height: 1.5;
+	  color: var(--text-light);
+	  margin-bottom: 32px;
+	  max-width: 600px;
+	}
+
+	/* Статистика */
+		.hero-stats {
+	  display: flex;
+	  flex-direction: column; /* ← обязательно: вертикальная колонка */
+	  gap: 0px; /* расстояние между строками — можно 8px, 12px и т.д. */
+	  margin-bottom: 32px;
+	  align-items: flex-start; /* чтобы текст не центрировался, если родитель с text-align: center */
+	}
+
+	.hero-stats > div {
+	  display: flex;
+	  align-items: center;
+	  gap: 8px;
+	  font-weight: 600;
+	  font-size: 1.1rem;
+	  color: var(--secondary);
+	}
+
+	.hero-stats > div::before {
+	  content: "✅";
+	  font-size: 1.2rem;
+	}
+
+	/* Кнопка */
+	.btn-primary {
+	  display: inline-block;
+	  background: linear-gradient(90deg, var(--primary), var(--secondary));
+	  color: white;
+	  padding: 18px 44px;
+	  font-family: 'Inter', sans-serif;
+	  font-size: 1.25rem;
+	  font-weight: 700;
+	  letter-spacing: -0.01em;
+	  text-decoration: none;
+	  border: none;
+	  border-radius: 14px;
+	  cursor: pointer;
+	  transition: all 0.3s ease;
+	  box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+	  text-align: center;
+	}
+
+	.btn-primary:hover {
+	  transform: translateY(-4px);
+	  box-shadow: 0 10px 28px rgba(67, 97, 238, 0.55);
+	}
+
+	/* Гарантия под кнопкой */
+	.hero-guarantee {
+	  margin-top: 20px;
+	  font-family: 'Inter', sans-serif;
+	  font-size: 0.95rem;
+	  font-weight: 600;
+	  color: var(--gray);
+	  text-align: center;
+	}
+
+
+	/* ===============
+	   АДАПТИВНОСТЬ
+	   =============== */
+
+	/* Планшеты и меньше */
+	@media (max-width: 992px) {
+	  .hero {
+		padding: 70px 20px 60px;
+	  }
+
+	  .hero-container {
+		flex-direction: column;
+		text-align: center;
+		gap: 50px;
+	  }
+
+	  .hero-text {
+		text-align: center;
+		max-width: 100%;
+	  }
+
+	  .hero-stats {
+		justify-content: center;
+	  }
+
+	  .hero h1 {
+		font-size: 2.5rem;
+		letter-spacing: -0.015em;
+	  }
+
+	  .hero-lead {
+		font-size: 1.2rem;
+	  }
+	}
+
+	/* Мобильные (до 576px) */
+	@media (max-width: 576px) {
+	  .hero {
+		padding: 60px 20px 50px;
+	  }
+
+	  .hero-badge {
+		font-size: 0.95rem;
+		padding: 5px 16px;
+	  }
+
+	  .hero h1 {
+		font-size: 2.1rem;
+		letter-spacing: -0.01em;
+	  }
+
+	  .hero-lead {
+		font-size: 1.1rem;
+		margin-bottom: 28px;
+	  }
+
+	  .hero-stats {
+		gap: 16px;
+		font-size: 1rem;
+	  }
+
+	  .btn-primary {
+		width: 100%;
+		padding: 18px;
+		font-size: 1.15rem;
+		max-width: 360px;
+	  }
+
+	  .hero-guarantee {
+		font-size: 0.9rem;
+		padding: 0 10px;
+	  }
+	}
+
+	/* Очень маленькие экраны */
+	@media (max-width: 375px) {
+	  .hero h1 {
+		font-size: 1.9rem;
+	  }
+
+	  .hero-lead {
+		font-size: 1.05rem;
+	  }
+	}
+	
+		/* Подсветка "без опыта" — мягко, но заметно */
+	.highlight-no-experience {
+	  position: relative;
+	  font-weight: 800;
+	  color: var(--secondary);
+	}
+
+	.highlight-no-experience::after {
+	  content: '';
+	  position: absolute;
+	  bottom: 4px;
+	  left: 0;
+	  width: 100%;
+	  height: 8px;
+	  background: rgba(58, 12, 163, 0.12); /* светлый оттенок --secondary */
+	  z-index: -1;
+	  border-radius: 4px;
+	}
+
+    /* Accordion Section */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+      color: var(--secondary);
+    }
+
+    .accordion {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .accordion-item {
+      margin-bottom: 15px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .accordion-header {
+      padding: 20px 25px;
+      background: var(--light);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-header::after {
+      content: '+';
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-item.active .accordion-header::after {
+      content: '−';
+    }
+
+    .accordion-content {
+      padding: 0 25px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      background: white;
+    }
+
+    .accordion-item.active .accordion-content {
+      padding: 20px 25px;
+      max-height: 1000px;
+    }
+
+    .accordion-content p, .accordion-content ul {
+      margin-bottom: 20px;
+    }
+
+    .accordion-content ul {
+      padding-left: 20px;
+    }
+
+    .accordion-content li {
+      margin-bottom: 8px;
+    }
+
+    /* CTA Section 
+    .cta {
+      background: var(--light);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--secondary);
+    }
+
+    .cta p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-size: 1.1rem;
+    }
+
+    .form-group {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-group input {
+      flex: 1;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      font-size: 1rem;
+    }
+
+    .form-group button {
+      padding: 15px 25px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+    } */
+	
+	/* =============================
+   CTA SECTION — Обновлённая
+   ============================= */
+
+	.cta {
+	  background: linear-gradient(135deg, #f8fafc 0%, #f1f5ff 100%);
+	  padding: 80px 20px;
+	  text-align: center;
+	}
+
+	.cta-title {
+	  font-family: 'Manrope', 'Inter', sans-serif;
+	  font-size: 2.2rem;
+	  font-weight: 800;
+	  color: var(--text-dark);
+	  margin-bottom: 16px;
+	  line-height: 1.2;
+	}
+
+	.cta-subtitle {
+	  font-family: 'Inter', sans-serif;
+	  font-size: 1.25rem;
+	  color: var(--text-light);
+	  max-width: 700px;
+	  margin: 0 auto 32px;
+	  line-height: 1.5;
+	}
+
+	/* Бонусы */
+	.cta-bonuses {
+	  display: flex;
+	  flex-direction: column;
+	  gap: 18px;
+	  max-width: 650px;
+	  margin: 0 auto 36px;
+	  text-align: left;
+	}
+
+	.bonus-item {
+	  display: flex;
+	  align-items: flex-start;
+	  gap: 14px;
+	  font-family: 'Inter', sans-serif;
+	  font-size: 1.05rem;
+	  color: var(--text-dark);
+	  font-weight: 500;
+	}
+
+	.bonus-icon {
+	  font-size: 1.4rem;
+	  line-height: 1;
+	  flex-shrink: 0;
+	}
+
+	/* Цена */
+	.cta-price {
+	  margin-bottom: 32px;
+	}
+
+	.price-old {
+	  font-family: 'Inter', sans-serif;
+	  font-size: 1.2rem;
+	  color: var(--gray);
+	  text-decoration: line-through;
+	  margin-right: 12px;
+	}
+
+	.price-current {
+	  font-family: 'Manrope', 'Inter', sans-serif;
+	  font-size: 2.1rem;
+	  font-weight: 800;
+	  color: var(--secondary);
+	}
+
+	.price-note {
+	  font-family: 'Inter', sans-serif;
+	  font-size: 1rem;
+	  color: var(--text-light);
+	  margin-left: 12px;
+	}
+
+	/* Форма */
+	.cta-form {
+	  max-width: 500px;
+	  margin: 0 auto 24px;
+	  display: flex;
+	  flex-direction: column;
+	  gap: 16px;
+	}
+
+	.cta-form input {
+	  width: 100%;
+	  padding: 16px 20px;
+	  font-family: 'Inter', sans-serif;
+	  font-size: 1.05rem;
+	  border: 1px solid #cbd5e1;
+	  border-radius: 14px;
+	  background: white;
+	  transition: border-color 0.3s, box-shadow 0.3s;
+	}
+
+	.cta-form input:focus {
+	  outline: none;
+	  border-color: var(--primary);
+	  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+	}
+
+	/* Кнопка — единый стиль с шапкой */
+	.btn-primary {
+	  display: inline-block;
+	  background: linear-gradient(90deg, var(--primary), var(--secondary));
+	  color: white;
+	  padding: 18px 44px;
+	  font-family: 'Inter', sans-serif;
+	  font-size: 1.25rem;
+	  font-weight: 700;
+	  letter-spacing: -0.01em;
+	  text-decoration: none;
+	  border: none;
+	  border-radius: 14px;
+	  cursor: pointer;
+	  transition: all 0.3s ease;
+	  box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+	  text-align: center;
+	  width: 100%;
+	  max-width: 480px;
+	  margin: 0 auto;
+	}
+
+	.btn-primary:hover {
+	  transform: translateY(-4px);
+	  box-shadow: 0 10px 28px rgba(67, 97, 238, 0.55);
+	}
+
+	/* Гарантия */
+	.cta-guarantee {
+	  font-family: 'Inter', sans-serif;
+	  font-size: 0.95rem;
+	  color: var(--gray);
+	  max-width: 500px;
+	  margin: 20px auto 0;
+	  font-weight: 600;
+	}
+
+	/* Адаптив */
+	@media (max-width: 768px) {
+	  .cta-title {
+		font-size: 1.9rem;
+	  }
+	  .cta-subtitle {
+		font-size: 1.1rem;
+	  }
+	  .price-current {
+		font-size: 1.8rem;
+	  }
+	  .bonus-item {
+		font-size: 1rem;
+	  }
+	}
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.appear {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .form-group {
+        flex-direction: column;
+      }
+    }
+
+    /* Кастомный алерт */
+    .custom-alert {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .custom-alert.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .custom-alert-content {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transform: translateY(-20px);
+      transition: transform 0.3s;
+    }
+
+    .custom-alert.show .custom-alert-content {
+      transform: translateY(0);
+    }
+
+    .custom-alert p {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    .custom-alert-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .custom-alert-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    .hidden {
+      display: none;
+    }
